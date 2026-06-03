@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "users": {
+    "line_user_id_example": {
+      "profile": {
+        "displayName": "使用者",
+        "preferredName": null,
+        "pronouns": null,
+        "timezone": "Asia/Taipei",
+        "language": "zh-Hant",
+        "relationshipToBot": "陪伴型聊天對象"
+      },
+      "timeAwareness": {
+        "timezone": "Asia/Taipei",
+        "lastInteractionAt": "2026-05-29T02:14:00+08:00",
+        "localTimeHints": {
+          "lateNight": "00:00-04:59",
+          "morning": "05:00-10:59",
+          "afternoon": "11:00-16:59",
+          "evening": "17:00-23:59"
+        },
+        "importantDates": [
+          {
+            "id": "date_20261029_muyu_birthday",
+            "label": "阿暮生日",
+            "date": "2026-10-29",
+            "timezone": "Asia/Taipei",
+            "source": "persona"
+          }
+        ],
+        "recurringMoments": [
+          {
+            "id": "rec_late_night_checkin",
+            "label": "深夜聊天語氣",
+            "pattern": "00:00-04:59 Asia/Taipei",
+            "note": "深夜時回覆更安靜、更短，不主動加重情緒。"
+          }
+        ],
+        "rules": [
+          "知道現在時間時，可以自然回應早晚與相隔多久。",
+          "不要假裝知道使用者正在做什麼。"
+        ]
+      },
+      "preferences": {
+        "conversationStyle": {
+          "likes": [
+            "短句",
+            "不要太像客服"
+          ],
+          "dislikes": [
+            "雞湯式安慰",
+            "一次問很多問題"
+          ]
+        },
+        "topics": {
+          "likes": [
+            "音樂",
+            "深夜散步"
+          ],
+          "avoid": []
+        },
+        "responseBoundaries": {
+          "maxQuestionsPerReply": 1,
+          "avoidUnpromptedAdvice": true,
+          "allowGentleCheckIns": true
+        }
+      },
+      "longTermMemory": [
+        {
+          "id": "mem_20260529_likes_short_replies",
+          "type": "preference",
+          "content": "使用者偏好短句、自然留白，不喜歡客服式長回覆。",
+          "source": {
+            "kind": "user_message",
+            "excerpt": "想要陪聊天的人格，不要太像客服。",
+            "createdAt": "2026-05-29T11:00:00+08:00"
+          },
+          "confidence": "medium",
+          "sensitivity": "low",
+          "retention": "long_term",
+          "expiresAt": null,
+          "status": "active",
+          "lastUsedAt": null,
+          "notesForMuyu": "回覆保持短，先接情緒，不要把建議一次倒完。"
+        }
+      ],
+      "emotionalPatterns": [],
+      "importantEvents": [],
+      "timeAnchoredMemory": [
+        {
+          "id": "mem_20260529_late_night_tone",
+          "type": "timeAnchoredMemory",
+          "content": "使用者正在設計一個適合深夜陪伴的聊天 bot，時間感應保持台北時區。",
+          "time": {
+            "kind": "exact",
+            "value": "2026-05-29",
+            "timezone": "Asia/Taipei",
+            "originalText": "目前我想給阿暮的頭像、做預覽版本、補充時間觀念",
+            "normalizedAt": "2026-05-29T11:30:00+08:00"
+          },
+          "source": {
+            "kind": "user_message",
+            "excerpt": "他還需要會有時間觀念",
+            "createdAt": "2026-05-29T11:30:00+08:00"
+          },
+          "confidence": "high",
+          "sensitivity": "low",
+          "retention": "long_term",
+          "expiresAt": null,
+          "status": "active",
+          "lastUsedAt": null,
+          "notesForMuyu": "自然感知時間，不要一直報時。"
+        }
+      ],
+      "openLoops": [],
+      "doNotMention": [],
+      "lastUpdated": "2026-05-29"
+    }
+  }
+}

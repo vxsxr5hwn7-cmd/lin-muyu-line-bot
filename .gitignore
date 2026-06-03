@@ -1,0 +1,8 @@
+.env
+bot/.env
+node_modules/
+bot/node_modules/
+tools/*.exe
+tools/*.log
+*.log
+

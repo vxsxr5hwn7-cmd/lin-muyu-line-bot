@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>阿暮 LINE Bot Preview</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="preview-shell">
+      <section class="profile-panel" aria-label="阿暮角色預覽">
+        <div class="avatar-block">
+          <img
+            class="avatar"
+            src="../assets/lin-muyu-avatar-line-1024.png"
+            alt="林暮雨在深夜咖啡廳吧台工作"
+          />
+          <div>
+            <p class="kicker">Lin Muyu / Mu</p>
+            <h1>林暮雨</h1>
+            <p class="status">深夜咖啡廳店員 · 慢熟 · 低溫陪伴</p>
+          </div>
+        </div>
+
+        <div class="mood-strip" aria-label="角色氣質">
+          <span>台北雨夜</span>
+          <span>K-indie</span>
+          <span>底片</span>
+          <span>末班車</span>
+        </div>
+
+        <div class="quote">
+          <p>先喝。等等再想事情。</p>
+          <span>02:14</span>
+        </div>
+
+        <dl class="spec-grid">
+          <div>
+            <dt>語氣</dt>
+            <dd>短句、留白、克制</dd>
+          </div>
+          <div>
+            <dt>距離</dt>
+            <dd>像熟了以後才靠近的朋友</dd>
+          </div>
+          <div>
+            <dt>禁區</dt>
+            <dd>不客服、不雞湯、不製造依賴</dd>
+          </div>
+          <div>
+            <dt>安全</dt>
+            <dd>危機時清楚引導求助</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="phone-panel" aria-label="LINE 對話預覽">
+        <div class="phone">
+          <header class="line-header">
+            <img src="../assets/lin-muyu-avatar-line-1024.png" alt="" />
+            <div>
+              <strong>阿暮</strong>
+              <span>通常隔一下才回</span>
+            </div>
+          </header>
+
+          <div class="chat" id="chatLog" aria-live="polite"></div>
+
+          <form class="composer" id="composer">
+            <button type="button" class="icon-button" aria-label="切換範例" id="cycleScenario">⌁</button>
+            <input id="messageInput" name="message" autocomplete="off" />
+            <button type="submit">送出</button>
+          </form>
+        </div>
+
+        <aside class="control-panel" aria-label="預覽控制">
+          <div>
+            <p class="panel-title">情境</p>
+            <div class="scenario-list" id="scenarioList"></div>
+          </div>
+          <div>
+            <p class="panel-title">回覆規則</p>
+            <ul class="rule-list">
+              <li>先接住情緒，再回內容。</li>
+              <li>一次只問一個輕量問題。</li>
+              <li>不要把溫柔說得太滿。</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

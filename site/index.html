@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>阿暮 LINE Bot Knowledge Base</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal LLM Wiki</p>
+        <h1>阿暮 LINE Bot 知識庫</h1>
+      </div>
+      <a class="top-link" href="../bot/preview/index.html">預覽頁</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img src="../bot/assets/lin-muyu-avatar-line-1024.png" alt="阿暮頭像" />
+        <div class="hero-copy">
+          <p class="eyebrow">Lin Muyu / Mu</p>
+          <h2>深夜咖啡廳裡，安靜但會照顧人的 LINE bot。</h2>
+          <p>
+            目前已完成角色設定、頭像、預覽頁、LINE webhook 本機測通、OpenAI API
+            驗證、記憶 JSON schema 與時間觀念。下一步是穩定部署與固定 webhook。
+          </p>
+        </div>
+      </section>
+
+      <section class="section-grid">
+        <article>
+          <h2>目前狀態</h2>
+          <ul class="check-list">
+            <li>阿暮人格與語氣 prompt 已建立</li>
+            <li>LINE-ready 頭像與圓形預覽已完成</li>
+            <li>靜態對話預覽頁已完成</li>
+            <li>LINE webhook 本機 + Cloudflare quick tunnel 測通</li>
+            <li>OpenAI API 額度與模型呼叫已驗證</li>
+            <li>記憶 JSON v1 與時間觀念 schema 已建立</li>
+          </ul>
+        </article>
+
+        <article>
+          <h2>主要限制</h2>
+          <ul class="warn-list">
+            <li>目前 tunnel 是暫時網址，不適合長期上線</li>
+            <li>記憶 schema 尚未接入 webhook runtime</li>
+            <li>尚未有部署監控、錯誤告警與備份策略</li>
+            <li>語氣仍需等真實對話後微調</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <p class="eyebrow">Roadmap</p>
+          <h2>行程計畫表</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>階段</th>
+                <th>建議日期</th>
+                <th>目標</th>
+                <th>工作項目</th>
+                <th>驗收標準</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>穩定部署決策</td>
+                <td>2026-06-04</td>
+                <td>選定 24 小時在線方案</td>
+                <td>比較 Render、Railway、Fly.io、VPS、固定 tunnel</td>
+                <td>選出低維護、成本可接受的方案</td>
+              </tr>
+              <tr>
+                <td>部署準備</td>
+                <td>2026-06-05</td>
+                <td>讓 repo 可部署</td>
+                <td>整理啟動指令、環境變數、health check、README</td>
+                <td>本機 `node src/index.js` 可跑，`/` 回 200</td>
+              </tr>
+              <tr>
+                <td>雲端部署</td>
+                <td>2026-06-06</td>
+                <td>bot 24 小時在線</td>
+                <td>建立服務、填環境變數、取得固定 HTTPS URL</td>
+                <td>LINE webhook verify 成功</td>
+              </tr>
+              <tr>
+                <td>上線測試</td>
+                <td>2026-06-07</td>
+                <td>確認真實對話穩定</td>
+                <td>測文字、非文字事件、fallback、reply error</td>
+                <td>連續 10 則測試訊息正常回覆</td>
+              </tr>
+              <tr>
+                <td>記憶 v1 接入</td>
+                <td>2026-06-08 至 06-09</td>
+                <td>使用 JSON 記住基本偏好</td>
+                <td>以 LINE user ID 讀寫記憶，加入 memory context</td>
+                <td>可保存偏好、邊界與重要事件</td>
+              </tr>
+              <tr>
+                <td>時間感接入</td>
+                <td>2026-06-10</td>
+                <td>知道現在與上次互動</td>
+                <td>產生 Asia/Taipei time context，正規化相對時間</td>
+                <td>能自然回應「這麼晚了」「明天」</td>
+              </tr>
+              <tr>
+                <td>語氣微調</td>
+                <td>2026-06-11 至 06-12</td>
+                <td>讓阿暮更像設定</td>
+                <td>收集對話樣本，調整 prompt、fallback、安全邊界</td>
+                <td>回覆短、靜、自然，不像客服</td>
+              </tr>
+              <tr>
+                <td>監控與備份</td>
+                <td>2026-06-13</td>
+                <td>降低斷線風險</td>
+                <td>加錯誤 log、restart policy、記憶備份</td>
+                <td>出錯能查，服務會自動重啟</td>
+              </tr>
+              <tr>
+                <td>小規模試用</td>
+                <td>2026-06-14 至 06-20</td>
+                <td>觀察真實使用</td>
+                <td>每日少量對話，紀錄不自然處與漏記憶</td>
+                <td>彙整至少 10 個調整點</td>
+              </tr>
+              <tr>
+                <td>功能凍結回顧</td>
+                <td>2026-06-21</td>
+                <td>決定下一版功能</td>
+                <td>評估圖片、語音、每日問候、長期資料庫</td>
+                <td>只保留真正需要的功能</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

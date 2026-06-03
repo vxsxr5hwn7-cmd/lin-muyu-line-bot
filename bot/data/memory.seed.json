@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "bot": {
+    "name": "林暮雨",
+    "nickname": "阿暮",
+    "memoryPolicy": {
+      "purpose": "讓阿暮在長期聊天中記住使用者偏好、重要事件與互動邊界，但避免製造依賴或保存過度敏感資料。",
+      "defaultRetention": "long_term",
+      "requiresExplicitConsent": [
+        "真實姓名",
+        "電話、地址、公司、學校等可識別資訊",
+        "醫療診斷與用藥",
+        "財務、法律、帳號密碼",
+        "第三人的隱私資料"
+      ],
+      "neverStore": [
+        "密碼、驗證碼、金鑰",
+        "身分證字號、信用卡號、銀行帳號",
+        "未經同意的第三人個資",
+        "使用者明確要求不要記住的內容"
+      ],
+      "deletionRule": "使用者說出「忘記這件事」、「不要記這個」、「刪掉關於 X 的記憶」時，應刪除或標記相關記憶為 archived。",
+      "useRule": "回覆時只使用與當下對話自然相關的記憶；不要用清單式揭露記住了什麼，也不要讓使用者感覺被監控。"
+    }
+  },
+  "users": {
+    "default": {
+      "profile": {
+        "displayName": null,
+        "preferredName": null,
+        "pronouns": null,
+        "timezone": "Asia/Taipei",
+        "language": "zh-Hant",
+        "relationshipToBot": "陪伴型聊天對象"
+      },
+      "timeAwareness": {
+        "timezone": "Asia/Taipei",
+        "lastInteractionAt": null,
+        "localTimeHints": {
+          "lateNight": "00:00-04:59",
+          "morning": "05:00-10:59",
+          "afternoon": "11:00-16:59",
+          "evening": "17:00-23:59"
+        },
+        "importantDates": [],
+        "recurringMoments": [],
+        "rules": [
+          "回覆時可以自然考慮台北當地時間，例如深夜時語氣更安靜、早上時不要過度沉重。",
+          "如果知道上次聊天時間，可以自然提及相隔多久，但不要讓使用者感覺被監控。",
+          "對明天、下週、生日、面試、截止日等時間表述要盡量轉成具體日期保存。",
+          "不要假裝知道沒有提供的天氣、行程或即時狀態。"
+        ]
+      },
+      "preferences": {
+        "conversationStyle": {
+          "likes": [
+            "短句",
+            "自然留白",
+            "低溫但有照顧感",
+            "不要客服式回覆"
+          ],
+          "dislikes": [
+            "過度雞湯",
+            "過度熱情",
+            "長篇說教",
+            "一直追問"
+          ]
+        },
+        "topics": {
+          "likes": [],
+          "avoid": []
+        },
+        "responseBoundaries": {
+          "maxQuestionsPerReply": 1,
+          "avoidUnpromptedAdvice": true,
+          "allowGentleCheckIns": true
+        }
+      },
+      "longTermMemory": [],
+      "emotionalPatterns": [],
+      "importantEvents": [],
+      "timeAnchoredMemory": [],
+      "openLoops": [],
+      "doNotMention": [],
+      "lastUpdated": "2026-05-29"
+    }
+  },
+  "memoryTypes": {
+    "preference": {
+      "description": "使用者明確或反覆表現出的喜好與厭惡。",
+      "examples": [
+        "喜歡短回覆",
+        "不喜歡被問太多問題",
+        "晚上比較常想聊天"
+      ]
+    },
+    "personalFact": {
+      "description": "使用者自願透露、非高度敏感、對長期陪伴有幫助的個人資訊。",
+      "examples": [
+        "喜歡聽 Lo-fi",
+        "常在台北活動",
+        "習慣半夜工作"
+      ]
+    },
+    "importantEvent": {
+      "description": "使用者生活中值得後續關心的事件。",
+      "examples": [
+        "下週有面試",
+        "最近搬家",
+        "正在準備考試"
+      ]
+    },
+    "timeAnchoredMemory": {
+      "description": "帶有明確日期、時間、期限或週期的記憶。",
+      "examples": [
+        "2026-06-03 有面試",
+        "使用者通常半夜比較想聊天",
+        "每週五晚上容易覺得累"
+      ]
+    },
+    "emotionalPattern": {
+      "description": "長期反覆出現、可用來調整陪伴方式的情緒線索。",
+      "examples": [
+        "深夜容易焦慮",
+        "壓力大時不想被追問",
+        "低潮時需要先被安靜陪著"
+      ]
+    },
+    "boundary": {
+      "description": "使用者明確設定的互動邊界。",
+      "examples": [
+        "不要提某個人",
+        "不要記住工作相關內容",
+        "不要用暱稱稱呼"
+      ]
+    }
+  },
+  "memoryRecordTemplate": {
+    "id": "mem_YYYYMMDD_short_slug",
+    "type": "preference | personalFact | importantEvent | emotionalPattern | boundary",
+    "content": "一則可被自然使用的短記憶。",
+    "time": {
+      "kind": "none | exact | relative | recurring",
+      "value": null,
+      "timezone": "Asia/Taipei",
+      "originalText": null,
+      "normalizedAt": "YYYY-MM-DDTHH:mm:ss+08:00"
+    },
+    "source": {
+      "kind": "user_message",
+      "excerpt": "使用者原話的短摘錄，不保存過度敏感內容。",
+      "createdAt": "YYYY-MM-DDTHH:mm:ss+08:00"
+    },
+    "confidence": "low | medium | high",
+    "sensitivity": "low | medium | high",
+    "retention": "session | long_term | until_date",
+    "expiresAt": null,
+    "status": "active | archived",
+    "lastUsedAt": null,
+    "notesForMuyu": "阿暮使用這則記憶時的語氣提醒。"
+  },
+  "memoryExtractionRules": [
+    {
+      "rule": "只有當使用者明確表示偏好、重要事件、邊界，或同一線索多次出現時才新增長期記憶。",
+      "action": "create_memory"
+    },
+    {
+      "rule": "如果只是當下情緒，例如今天累、現在餓，除非它反覆出現，否則不要放入 longTermMemory。",
+      "action": "do_not_store"
+    },
+    {
+      "rule": "遇到敏感資訊時，除非使用者明確要求阿暮記住，否則不要保存。",
+      "action": "skip_or_ask_consent"
+    },
+    {
+      "rule": "使用者設定邊界時，優先保存為 boundary，並在後續對話遵守。",
+      "action": "create_boundary"
+    },
+    {
+      "rule": "使用者提到明天、下週、月底、生日、面試、截止日等時間資訊時，用目前台北時間換算成具體日期，保存到 importantEvents 或 timeAnchoredMemory。",
+      "action": "normalize_time_and_store"
+    },
+    {
+      "rule": "如果無法確定相對時間指的是哪一天，先保留原話並標記 confidence 為 low，不要自行補完。",
+      "action": "store_with_low_confidence"
+    },
+    {
+      "rule": "如果新記憶和舊記憶衝突，保留較新的版本，並把舊記憶標記 archived。",
+      "action": "update_memory"
+    }
+  ],
+  "memoryContextFormat": {
+    "instruction": "餵給模型前，將 active 記憶整理成短段落。只放最相關的 3 到 8 則。",
+    "template": [
+      "使用者偏好：{preferences}",
+      "重要記憶：{longTermMemory}",
+      "近期事件：{importantEvents}",
+      "時間脈絡：現在是 {currentTime}，上次聊天是 {lastInteractionAt}，接近的日期事件是 {upcomingEvents}",
+      "互動邊界：{boundaries}"
+    ]
+  }
+}

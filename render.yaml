@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: lin-muyu-line-bot
+    runtime: node
+    rootDir: bot
+    plan: free
+    buildCommand: ""
+    startCommand: node src/index.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+
